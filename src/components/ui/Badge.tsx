@@ -9,18 +9,18 @@ interface BadgeProps {
 }
 
 const badgeStyles: Record<BadgeValue, string> = {
-  LOW: 'bg-[#e6efe7] text-[#42684b]',
-  MEDIUM: 'bg-[#f5edda] text-[#8a681d]',
-  HIGH: 'bg-[#f7e5df] text-[#a63d1e]',
-  OPEN: 'bg-[#f7e5df] text-[#a63d1e]',
-  ASSIGNED: 'bg-[#e4ebed] text-[#36515a]',
-  CLOSED: 'bg-[#e6efe7] text-[#42684b]',
-  ACTIVE: 'bg-[#e6efe7] text-[#42684b]',
-  OVERDUE: 'bg-[#f7e5df] text-[#a63d1e]',
-  INACTIVE: 'bg-[#eeeeef] text-[#74747b]',
-  DUE_SOON: 'bg-[#f5edda] text-[#8a681d]',
-  SCHEDULED: 'bg-[#e4ebed] text-[#36515a]',
-  COMPLETED: 'bg-[#e6efe7] text-[#42684b]',
+  LOW: 'bg-industrial/10 text-industrial',
+  MEDIUM: 'bg-warning/10 text-warning',
+  HIGH: 'bg-error/10 text-error',
+  OPEN: 'bg-warning/10 text-warning',
+  ASSIGNED: 'bg-assigned/10 text-assigned',
+  CLOSED: 'bg-success/10 text-success',
+  ACTIVE: 'bg-success/10 text-success',
+  OVERDUE: 'bg-error/10 text-error',
+  INACTIVE: 'bg-muted/15 text-muted',
+  DUE_SOON: 'bg-warning/10 text-warning',
+  SCHEDULED: 'bg-industrial/10 text-industrial',
+  COMPLETED: 'bg-success/10 text-success',
 };
 
 const badgeLabels: Record<BadgeValue, string> = {

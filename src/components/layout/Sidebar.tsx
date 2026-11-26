@@ -90,7 +90,7 @@ export function Sidebar({ onSignOut }: SidebarProps) {
 
       <div className="mt-auto rounded-2xl border border-white/10 bg-white/5 p-3.5">
         <div className="flex items-center gap-3">
-          <div className="grid size-9 shrink-0 place-items-center rounded-full bg-[#d7b49c] text-sm font-bold text-slate">
+          <div className="grid size-9 shrink-0 place-items-center rounded-full bg-industrial text-sm font-bold text-white">
             {user.fullName.slice(0, 1).toUpperCase()}
           </div>
           <div className="min-w-0">

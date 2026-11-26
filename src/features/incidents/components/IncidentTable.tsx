@@ -23,7 +23,7 @@ export function IncidentTable({ incidents }: IncidentTableProps) {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[760px] border-collapse text-left">
           <thead className="bg-[#f4f1eb]">
-            <tr className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted">
+              <tr className="bg-cream text-[10px] font-bold uppercase tracking-[0.12em] text-muted">
               <th className="px-5 py-3.5">Incidencia</th>
               <th className="px-5 py-3.5">Equipo</th>
               <th className="px-5 py-3.5">Prioridad</th>

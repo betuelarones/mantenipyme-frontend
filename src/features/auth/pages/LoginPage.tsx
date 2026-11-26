@@ -25,7 +25,7 @@ export function LoginPage() {
         <div className="absolute -right-32 -top-32 size-[520px] rounded-full border border-white/8" />
         <div className="absolute -right-8 -top-8 size-[360px] rounded-full border border-white/8" />
         <div className="relative flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-xl bg-terracotta">
+        <span className="grid size-11 place-items-center rounded-xl bg-terracotta">
             <Wrench aria-hidden="true" className="size-5" />
           </span>
           <span className="font-display text-sm font-bold tracking-tight">
@@ -33,7 +33,7 @@ export function LoginPage() {
           </span>
         </div>
         <div className="relative max-w-xl pb-8">
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#d7b49c]">
+          <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-terracotta">
             Operación bajo control
           </p>
           <h1 className="font-display text-5xl font-semibold leading-[1.08] tracking-[-0.045em] xl:text-6xl">

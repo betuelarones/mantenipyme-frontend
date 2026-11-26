@@ -13,11 +13,11 @@ export function PlanCard({ plan }: PlanCardProps) {
   return (
     <Card as="article" className="flex flex-col">
       <div className="flex items-start justify-between gap-3">
-        <span className="grid size-11 place-items-center rounded-xl bg-[#f7ede8] text-terracotta">
+        <span className="grid size-11 place-items-center rounded-xl bg-terracotta/10 text-terracotta">
           <CalendarClock aria-hidden="true" className="size-5" />
         </span>
         <span
-          className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${isOverdue ? 'bg-[#f7e5df] text-[#a63d1e]' : 'bg-[#e6efe7] text-[#42684b]'}`}
+          className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${isOverdue ? 'bg-error/10 text-error' : 'bg-success/10 text-success'}`}
         >
           {isOverdue ? 'Atrasado' : 'Programado'}
         </span>

@@ -46,13 +46,13 @@ export function MetricsPage() {
       label: 'Asignadas',
       value: metrics.assignedIncidentCount,
       icon: Activity,
-      color: 'bg-[#66808a]',
+      color: 'bg-industrial',
     },
     {
       label: 'Cerradas',
       value: metrics.closedIncidentCount,
       icon: CircleCheck,
-      color: 'bg-[#68856c]',
+      color: 'bg-success',
     },
   ];
 

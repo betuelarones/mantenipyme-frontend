@@ -10,7 +10,7 @@ interface ErrorStateProps {
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
     <Card className="flex flex-col items-start gap-3 border-[#e7c7bd] bg-[#fffaf7]">
-      <div className="flex items-center gap-2 font-semibold text-[#8c2f25]">
+      <div className="flex items-center gap-2 font-semibold text-error">
         <AlertCircle aria-hidden="true" className="size-5" />
         <span>No se pudo cargar la información</span>
       </div>

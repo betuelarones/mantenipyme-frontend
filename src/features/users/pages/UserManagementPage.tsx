@@ -132,7 +132,7 @@ export function UserManagementPage() {
         ) : (
           <Card className="overflow-x-auto p-0">
             <table className="w-full min-w-[700px] text-left text-sm">
-              <thead className="bg-[#f4f1eb] text-xs uppercase text-muted">
+              <thead className="bg-cream text-xs uppercase text-muted">
                 <tr><th className="px-5 py-3">Nombre</th><th className="px-5 py-3">Correo</th><th className="px-5 py-3">Rol</th><th className="px-5 py-3">Estado</th><th className="px-5 py-3">Alta</th><th className="px-5 py-3">Acciones</th></tr>
               </thead>
               <tbody className="divide-y divide-line">
