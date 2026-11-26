@@ -2,8 +2,6 @@ import {
   ArrowRight,
   CalendarClock,
   CircleAlert,
-  ClipboardCheck,
-  PackageOpen,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge } from '../../../components/ui/Badge';
@@ -19,7 +17,7 @@ import { useMetricsSummary } from '../hooks';
 
 function getUpcomingPlans(plans: MaintenancePlan[] | undefined) {
   return [...(plans ?? [])]
-    .filter((plan) => new Date(plan.dueAt).getTime() >= Date.now())
+    .filter((plan) => plan.status !== 'COMPLETED' && new Date(plan.dueAt).getTime() >= Date.now())
     .sort(
       (first, second) =>
         new Date(first.dueAt).getTime() - new Date(second.dueAt).getTime(),
@@ -78,32 +76,11 @@ export function DashboardPage() {
         </div>
       ) : (
         <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <MetricCard
-            accent
-            icon={PackageOpen}
-            label="Equipos activos"
-            note="En tu inventario"
-            value={metricsQuery.data.equipmentCount}
-          />
-          <MetricCard
-            accent
-            icon={CircleAlert}
-            label="Incidencias abiertas"
-            note="Requieren seguimiento"
-            value={metricsQuery.data.openIncidentCount}
-          />
-          <MetricCard
-            icon={CalendarClock}
-            label="Preventivos atrasados"
-            note="Conviene programarlos"
-            value={metricsQuery.data.overdueMaintenanceCount}
-          />
-          <MetricCard
-            icon={ClipboardCheck}
-            label="Intervenciones cerradas"
-            note="Trabajo completado"
-            value={metricsQuery.data.completedInterventionCount}
-          />
+          <MetricCard accent icon={CircleAlert} label="Incidencias abiertas" note="Requieren seguimiento" value={metricsQuery.data.openIncidentCount} />
+          <MetricCard icon={CircleAlert} label="Incidencias asignadas" note="En atención técnica" value={metricsQuery.data.assignedIncidentCount} />
+          <MetricCard icon={CalendarClock} label="Incidencias cerradas" note="Atenciones finalizadas" value={metricsQuery.data.closedIncidentCount} />
+          <MetricCard icon={CalendarClock} label="Preventivos atrasados" note="Requieren atención" value={metricsQuery.data.overdueMaintenanceCount} />
+          <MetricCard icon={CalendarClock} label="Preventivos próximos" note="Dentro de los próximos 7 días" value={metricsQuery.data.upcomingMaintenanceCount} />
         </div>
       )}
 
@@ -150,9 +127,9 @@ export function DashboardPage() {
                   key={incident.id}
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate">
+                    <Link className="truncate text-sm font-semibold text-slate hover:text-terracotta" to={`/incidents/${incident.id}`}>
                       {incident.symptom}
-                    </p>
+                    </Link>
                     <p className="mt-1 text-xs text-muted">
                       {incident.equipmentName ?? 'Equipo'} ·{' '}
                       {formatDate(incident.createdAt)}

@@ -1,4 +1,4 @@
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { Plus, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Card } from '../../../components/ui/Card';
 import { EmptyState, ErrorState } from '../../../components/ui/Feedback';
@@ -6,9 +6,14 @@ import { Input } from '../../../components/ui/Input';
 import { Spinner } from '../../../components/ui/Spinner';
 import { useEquipments } from '../hooks';
 import { EquipmentCard } from '../components/EquipmentCard';
+import { EquipmentForm } from '../components/EquipmentForm';
+import { Button } from '../../../components/ui/Button';
+import { useAuthStore } from '../../../store/auth.store';
 
 export function EquipmentListPage() {
   const [search, setSearch] = useState('');
+  const [formOpen, setFormOpen] = useState(false);
+  const role = useAuthStore((state) => state.role);
   const equipmentsQuery = useEquipments();
   const filteredEquipments = useMemo(() => {
     const normalizedSearch = search.trim().toLocaleLowerCase('es');
@@ -33,11 +38,14 @@ export function EquipmentListPage() {
             Consulta tus activos y su estado de mantenimiento.
           </p>
         </div>
-        {equipmentsQuery.data && (
-          <div className="w-fit rounded-xl border border-line bg-white px-3.5 py-2 text-xs font-semibold text-slate">
-            {equipmentsQuery.data.length} activos registrados
-          </div>
-        )}
+        <div className="flex items-center gap-3">
+          {equipmentsQuery.data && (
+            <div className="w-fit rounded-xl border border-line bg-white px-3.5 py-2 text-xs font-semibold text-slate">
+              {equipmentsQuery.data.length} activos registrados
+            </div>
+          )}
+          {role === 'MANAGER' && <Button onClick={() => setFormOpen(true)}><Plus aria-hidden="true" className="size-4" />Nuevo equipo</Button>}
+        </div>
       </div>
 
       <Card className="mt-7 p-3.5 sm:p-4">
@@ -49,14 +57,6 @@ export function EquipmentListPage() {
             prefix={<Search aria-hidden="true" className="size-4" />}
             value={search}
           />
-          <button
-            aria-label="Opciones de búsqueda"
-            className="hidden min-h-11 items-center justify-center gap-2 rounded-xl border border-line px-4 text-sm font-medium text-slate sm:inline-flex"
-            type="button"
-          >
-            <SlidersHorizontal aria-hidden="true" className="size-4" />
-            Filtrar
-          </button>
         </div>
       </Card>
 
@@ -87,6 +87,7 @@ export function EquipmentListPage() {
           ))}
         </div>
       )}
+      {formOpen && <EquipmentForm onClose={() => setFormOpen(false)} />}
     </section>
   );
 }

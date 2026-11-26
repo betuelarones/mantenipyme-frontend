@@ -46,3 +46,16 @@ export function useCloseIncident() {
     },
   });
 }
+
+export function useAssignIncident() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { id: string; assignedToId: string }) =>
+      incidentsApi.assign(input.id, input.assignedToId),
+    onSuccess: async (incident) => {
+      await queryClient.invalidateQueries({ queryKey: ['incidents'] });
+      await queryClient.invalidateQueries({ queryKey: ['incidents', incident.id] });
+      await queryClient.invalidateQueries({ queryKey: ['metrics'] });
+    },
+  });
+}

@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   LogOut,
   PackageOpen,
+  UsersRound,
   ShieldCheck,
   Wrench,
 } from 'lucide-react';
@@ -25,11 +26,15 @@ export const navigationByRole: Record<UserRole, NavigationItem[]> = {
     { label: 'Planes preventivos', path: '/maintenance-plans', icon: ClipboardList },
     { label: 'Incidencias', path: '/incidents', icon: Wrench },
     { label: 'Indicadores', path: '/metrics', icon: Gauge },
+    { label: 'Usuarios', path: '/users', icon: UsersRound },
   ],
   OPERATOR: [
+    { label: 'Equipos', path: '/equipment', icon: PackageOpen },
     { label: 'Reportar incidencia', path: '/report-incident', icon: ClipboardList },
+    { label: 'Mis reportes', path: '/incidents', icon: Wrench },
   ],
   TECHNICIAN: [
+    { label: 'Equipos', path: '/equipment', icon: PackageOpen },
     { label: 'Mis incidencias', path: '/my-incidents', icon: Wrench },
   ],
 };

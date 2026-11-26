@@ -12,4 +12,12 @@ export const equipmentApi = {
     const { data } = await api.get<EntityResponse<Equipment>>(`/equipos/${id}`);
     return unwrapEntity(data);
   },
+  async create(payload: Omit<Equipment, 'id'>): Promise<Equipment> {
+    const { data } = await api.post<Equipment>('/equipos', payload);
+    return data;
+  },
+  async update(id: string, payload: Partial<Omit<Equipment, 'id'>>): Promise<Equipment> {
+    const { data } = await api.patch<Equipment>(`/equipos/${id}`, payload);
+    return data;
+  },
 };

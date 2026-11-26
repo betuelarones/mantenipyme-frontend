@@ -3,31 +3,26 @@ import {
   CalendarDays,
   Clock3,
   MapPin,
+  Pencil,
   Tag,
   UserRound,
   Wrench,
 } from 'lucide-react';
 import type { ReactElement } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Button } from '../../../components/ui/Button';
+import { EquipmentForm } from '../components/EquipmentForm';
+import { useAuthStore } from '../../../store/auth.store';
 import { Badge } from '../../../components/ui/Badge';
 import { Card } from '../../../components/ui/Card';
 import { EmptyState, ErrorState } from '../../../components/ui/Feedback';
 import { Spinner } from '../../../components/ui/Spinner';
 import { formatDate, formatDateTime } from '../../../lib/format';
-import type { Incident, Intervention, MaintenancePlan } from '../../../types';
+import type { Incident, Intervention } from '../../../types';
 import { useIncidents } from '../../incidents/hooks';
 import { useInterventions } from '../../interventions/hooks';
-import { useMaintenancePlans } from '../../maintenance-plans/hooks';
 import { useEquipment } from '../hooks';
-
-function getNextPlan(plans: MaintenancePlan[] | undefined) {
-  return [...(plans ?? [])]
-    .filter((plan) => new Date(plan.dueAt).getTime() >= Date.now())
-    .sort(
-      (first, second) =>
-        new Date(first.dueAt).getTime() - new Date(second.dueAt).getTime(),
-    )[0];
-}
 
 function getLatestIncident(incidents: Incident[] | undefined) {
   return [...(incidents ?? [])].sort(
@@ -47,8 +42,9 @@ function getLatestInterventions(interventions: Intervention[] | undefined) {
 
 export function EquipmentDetailPage() {
   const { id = '' } = useParams();
+  const [formOpen, setFormOpen] = useState(false);
+  const role = useAuthStore((state) => state.role);
   const equipmentQuery = useEquipment(id);
-  const plansQuery = useMaintenancePlans({ equipmentId: id });
   const incidentsQuery = useIncidents({ equipmentId: id });
   const interventionsQuery = useInterventions({ equipmentId: id });
 
@@ -66,7 +62,7 @@ export function EquipmentDetailPage() {
   }
 
   const equipment = equipmentQuery.data;
-  const upcomingPlan = getNextPlan(plansQuery.data);
+  const upcomingPlan = equipment.nextMaintenance ?? undefined;
   const latestIncident = getLatestIncident(incidentsQuery.data);
   const interventionHistory = getLatestInterventions(interventionsQuery.data);
 
@@ -89,9 +85,10 @@ export function EquipmentDetailPage() {
             {equipment.name}
           </h1>
         </div>
-        <span className="w-fit rounded-xl bg-slate px-3.5 py-2 text-xs font-semibold text-white">
-          {equipment.code}
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="w-fit rounded-xl bg-slate px-3.5 py-2 text-xs font-semibold text-white">{equipment.code}</span>
+          {role === 'MANAGER' && <Button variant="secondary" onClick={() => setFormOpen(true)}><Pencil aria-hidden="true" className="size-4" />Editar equipo</Button>}
+        </div>
       </div>
 
       <div className="mt-7 grid gap-4 xl:grid-cols-[1fr_1fr]">
@@ -112,6 +109,7 @@ export function EquipmentDetailPage() {
           <div className="mt-6 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
             <DetailItem icon={<MapPin />} label="Área" value={equipment.area} />
             <DetailItem icon={<Tag />} label="Código" value={equipment.code} />
+            <DetailItem icon={<UserRound />} label="Responsable" value={equipment.responsibleName ?? 'Sin asignar'} />
             {equipment.manufacturer && (
               <DetailItem
                 icon={<Wrench />}
@@ -190,7 +188,7 @@ export function EquipmentDetailPage() {
               />
             </div>
           )}
-          {(plansQuery.isError || incidentsQuery.isError) && (
+          {incidentsQuery.isError && (
             <p className="mt-3 text-xs text-[#8c2f25]">
               No fue posible cargar toda la información relacionada.
             </p>
@@ -250,6 +248,7 @@ export function EquipmentDetailPage() {
           )}
         </Card>
       </div>
+      {formOpen && <EquipmentForm equipment={equipment} onClose={() => setFormOpen(false)} />}
     </section>
   );
 }

@@ -10,10 +10,11 @@ import { Card } from '../../../components/ui/Card';
 import { ErrorState } from '../../../components/ui/Feedback';
 import { Spinner } from '../../../components/ui/Spinner';
 import { MetricCard } from '../components/MetricCard';
-import { useMetricsSummary } from '../hooks';
+import { useMetricsDowntime, useMetricsSummary } from '../hooks';
 
 export function MetricsPage() {
   const metricsQuery = useMetricsSummary();
+  const downtimeQuery = useMetricsDowntime();
 
   if (metricsQuery.isPending) {
     return <Spinner />;
@@ -143,6 +144,33 @@ export function MetricsPage() {
             </div>
           ))}
         </div>
+      </Card>
+
+      <Card className="mt-4">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">Disponibilidad</p>
+          <h2 className="mt-1 font-display text-xl font-semibold text-slate">Tiempo de inactividad por equipo</h2>
+        </div>
+        {downtimeQuery.isPending ? <Spinner /> : downtimeQuery.isError ? (
+          <div className="mt-4"><ErrorState message="No se pudieron cargar las horas de intervención." onRetry={() => void downtimeQuery.refetch()} /></div>
+        ) : downtimeQuery.data.length === 0 ? (
+          <p className="mt-4 text-sm text-muted">Todavía no hay equipos para calcular este indicador.</p>
+        ) : (
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left text-sm">
+              <thead className="border-b border-line text-xs uppercase text-muted"><tr><th className="py-3">Equipo</th><th className="py-3">Tiempo total</th><th className="py-3">Promedio por intervención</th></tr></thead>
+              <tbody className="divide-y divide-line">
+                {downtimeQuery.data.map((item) => (
+                  <tr key={item.equipmentId}>
+                    <td className="py-3 font-semibold text-slate">{item.equipmentName}</td>
+                    <td className="py-3 text-muted">{item.totalDowntimeMinutes} min</td>
+                    <td className="py-3 text-muted">{Math.round(item.averageDowntimeMinutes)} min</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </Card>
     </section>
   );

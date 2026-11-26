@@ -12,9 +12,7 @@ export interface InterventionFilters {
 
 export interface CreateInterventionPayload {
   incidentId: string;
-  summary: string;
-  actions: string;
-  partsUsed?: string;
+  action: string;
   durationMinutes?: number;
 }
 

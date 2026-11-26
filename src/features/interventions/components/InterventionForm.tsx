@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, Wrench } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Button } from '../../../components/ui/Button';
@@ -9,17 +9,11 @@ import type { Incident } from '../../../types';
 import { useCreateIntervention } from '../hooks';
 
 const interventionSchema = z.object({
-  summary: z
-    .string()
-    .trim()
-    .min(4, 'Agrega un título para la intervención.')
-    .max(120, 'El título no puede superar los 120 caracteres.'),
-  actions: z
+  action: z
     .string()
     .trim()
     .min(10, 'Describe el trabajo realizado con al menos 10 caracteres.')
     .max(1500, 'El detalle no puede superar los 1500 caracteres.'),
-  partsUsed: z.string().max(500, 'El campo no puede superar los 500 caracteres.'),
   durationMinutes: z
     .string()
     .regex(/^\d*$/, 'Ingresa una duración válida.')
@@ -42,9 +36,7 @@ export function InterventionForm({ incident }: InterventionFormProps) {
   } = useForm<InterventionFormValues>({
     resolver: zodResolver(interventionSchema),
     defaultValues: {
-      summary: '',
-      actions: '',
-      partsUsed: '',
+      action: '',
       durationMinutes: '',
     },
   });
@@ -56,9 +48,7 @@ export function InterventionForm({ incident }: InterventionFormProps) {
 
     await createIntervention.mutateAsync({
       incidentId: incident.id,
-      summary: values.summary,
-      actions: values.actions,
-      partsUsed: values.partsUsed || undefined,
+      action: values.action,
       durationMinutes:
         duration !== undefined && Number.isSafeInteger(duration)
           ? duration
@@ -84,43 +74,30 @@ export function InterventionForm({ incident }: InterventionFormProps) {
         </div>
       )}
 
-      <Input
-        error={errors.summary?.message}
-        label="Nombre de la intervención"
-        placeholder="Ej. Ajuste del sistema de transmisión"
-        prefix={<Wrench aria-hidden="true" className="size-4" />}
-        {...register('summary')}
-      />
       <div className="grid gap-1.5">
         <label
           className="text-sm font-semibold text-slate"
-          htmlFor="intervention-actions"
+          htmlFor="intervention-action"
         >
           Trabajo realizado
         </label>
         <textarea
           className="min-h-28 w-full resize-y rounded-xl border border-line bg-white px-3.5 py-3 text-sm text-slate outline-none transition placeholder:text-muted/70 focus:border-terracotta focus:ring-2 focus:ring-terracotta/10"
-          id="intervention-actions"
+          id="intervention-action"
           placeholder="Describe el diagnóstico y las acciones realizadas..."
-          {...register('actions')}
+          {...register('action')}
         />
-        {errors.actions?.message && (
+        {errors.action?.message && (
           <span className="text-xs font-medium text-[#a33326]">
-            {errors.actions.message}
+            {errors.action.message}
           </span>
         )}
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Input
-          error={errors.partsUsed?.message}
-          label="Repuestos utilizados"
-          placeholder="Opcional"
-          {...register('partsUsed')}
-        />
+      <div>
         <Input
           error={errors.durationMinutes?.message}
           label="Duración en minutos"
-          min={0}
+          min={1}
           placeholder="Opcional"
           type="number"
           {...register('durationMinutes')}

@@ -7,3 +7,10 @@ export function useMetricsSummary() {
     queryFn: metricsApi.getSummary,
   });
 }
+
+export function useMetricsDowntime() {
+  return useQuery({
+    queryKey: ['metrics', 'downtime'],
+    queryFn: metricsApi.getDowntime,
+  });
+}

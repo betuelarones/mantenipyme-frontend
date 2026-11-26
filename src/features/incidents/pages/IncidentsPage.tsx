@@ -8,6 +8,9 @@ import { Spinner } from '../../../components/ui/Spinner';
 import type { IncidentStatus } from '../../../types';
 import { IncidentTable } from '../components/IncidentTable';
 import { useIncidents } from '../hooks';
+import { incidentPriorities } from '../../../types';
+import { useEquipments } from '../../equipment/hooks';
+import { useAuthStore } from '../../../store/auth.store';
 
 const statusOptions = [
   { value: 'OPEN', label: 'Abiertas' },
@@ -17,8 +20,16 @@ const statusOptions = [
 
 export function IncidentsPage() {
   const [status, setStatus] = useState('');
+  const [priority, setPriority] = useState('');
+  const [equipmentId, setEquipmentId] = useState('');
   const [search, setSearch] = useState('');
-  const filters = status ? { status: status as IncidentStatus } : {};
+  const role = useAuthStore((state) => state.role);
+  const equipmentsQuery = useEquipments();
+  const filters = {
+    ...(status ? { status: status as IncidentStatus } : {}),
+    ...(priority ? { priority: priority as 'LOW' | 'MEDIUM' | 'HIGH' } : {}),
+    ...(equipmentId && role === 'MANAGER' ? { equipmentId } : {}),
+  };
   const incidentsQuery = useIncidents(filters);
   const filteredIncidents = useMemo(() => {
     const normalizedSearch = search.trim().toLocaleLowerCase('es');
@@ -52,7 +63,7 @@ export function IncidentsPage() {
       </div>
 
       <Card className="mt-7 p-3.5 sm:p-4">
-        <div className="grid gap-3 sm:grid-cols-[1fr_220px]">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Input
             aria-label="Buscar incidencias"
             onChange={(event) => setSearch(event.target.value)}
@@ -67,6 +78,22 @@ export function IncidentsPage() {
             placeholder="Todos los estados"
             value={status}
           />
+          <Select
+            aria-label="Filtrar por prioridad"
+            onChange={(event) => setPriority(event.target.value)}
+            options={incidentPriorities.map((value) => ({ value, label: value === 'LOW' ? 'Baja' : value === 'MEDIUM' ? 'Media' : 'Alta' }))}
+            placeholder="Todas las prioridades"
+            value={priority}
+          />
+          {role === 'MANAGER' && (
+            <Select
+              aria-label="Filtrar por equipo"
+              onChange={(event) => setEquipmentId(event.target.value)}
+              options={(equipmentsQuery.data ?? []).map((equipment) => ({ value: equipment.id, label: equipment.name }))}
+              placeholder="Todos los equipos"
+              value={equipmentId}
+            />
+          )}
         </div>
       </Card>
 

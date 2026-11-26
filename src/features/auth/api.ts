@@ -89,4 +89,8 @@ export const authApi = {
       },
     };
   },
+  async me(): Promise<AuthUser> {
+    const { data } = await api.get<AuthUser>('/auth/me');
+    return data;
+  },
 };

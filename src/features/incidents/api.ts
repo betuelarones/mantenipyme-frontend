@@ -13,6 +13,7 @@ export interface IncidentFilters {
   equipmentId?: string;
   assignedToId?: string;
   status?: IncidentStatus;
+  priority?: IncidentPriority;
 }
 
 export interface CreateIncidentPayload {
@@ -47,8 +48,14 @@ export const incidentsApi = {
 
   async close(id: string): Promise<Incident> {
     const { data } = await api.patch<EntityResponse<Incident>>(
-      `/incidencias/${id}`,
-      { status: 'CLOSED' satisfies IncidentStatus },
+      `/incidencias/${id}/close`,
+    );
+    return unwrapEntity(data);
+  },
+  async assign(id: string, assignedToId: string): Promise<Incident> {
+    const { data } = await api.patch<EntityResponse<Incident>>(
+      `/incidencias/${id}/assign`,
+      { assignedToId },
     );
     return unwrapEntity(data);
   },

@@ -19,6 +19,10 @@ export interface Equipment {
   name: string;
   area: string;
   code: string;
+  responsibleId?: string | null;
+  responsibleName?: string | null;
+  createdAt?: string;
+  nextMaintenance?: Pick<MaintenancePlan, 'id' | 'name' | 'dueAt' | 'reminderDays' | 'responsibleName'> | null;
   status?: string;
   manufacturer?: string | null;
   model?: string | null;
@@ -33,7 +37,10 @@ export interface MaintenancePlan {
   dueAt: string;
   frequency?: string;
   responsibleName: string;
-  status?: string;
+  responsibleId?: string | null;
+  reminderDays: number;
+  completedAt?: string | null;
+  status: 'OVERDUE' | 'DUE_SOON' | 'SCHEDULED' | 'COMPLETED';
 }
 
 export interface Incident {
@@ -57,6 +64,7 @@ export interface Intervention {
   actions?: string;
   partsUsed?: string | null;
   durationMinutes?: number | null;
+  action?: string;
   occurredAt: string;
   technicianName: string;
 }
@@ -67,7 +75,24 @@ export interface MetricsSummary {
   assignedIncidentCount: number;
   closedIncidentCount: number;
   overdueMaintenanceCount: number;
+  upcomingMaintenanceCount: number;
   completedInterventionCount: number;
+}
+
+export interface EquipmentDowntime {
+  equipmentId: string;
+  equipmentName: string;
+  totalDowntimeMinutes: number;
+  averageDowntimeMinutes: number;
+}
+
+export interface ManagedUser {
+  id: string;
+  fullName: string;
+  email: string;
+  role: UserRole;
+  active: boolean;
+  createdAt: string;
 }
 
 export interface PageResult<T> {

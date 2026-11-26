@@ -159,6 +159,7 @@ export function TechnicianIncidentPage() {
               )}
               <Button
                 className="w-full"
+                disabled={interventionsQuery.isPending || interventionsQuery.data?.length === 0}
                 loading={closeIncident.isPending}
                 onClick={() => void closeCurrentIncident()}
                 variant="secondary"

@@ -36,9 +36,9 @@ export function IncidentTable({ incidents }: IncidentTableProps) {
             {incidents.map((incident) => (
               <tr className="text-sm" key={incident.id}>
                 <td className="max-w-[260px] px-5 py-4">
-                  <p className="truncate font-semibold text-slate">
+                  <Link className="truncate font-semibold text-slate hover:text-terracotta" to={`/incidents/${incident.id}`}>
                     {incident.symptom}
-                  </p>
+                  </Link>
                   <p className="mt-1 text-[11px] text-muted">
                     Ref. {incident.id}
                   </p>

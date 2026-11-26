@@ -34,6 +34,7 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
             <MapPin aria-hidden="true" className="size-3.5" />
             {equipment.area}
           </p>
+          {equipment.responsibleName && <p className="flex items-center gap-2"><MapPin aria-hidden="true" className="size-3.5" />{equipment.responsibleName}</p>}
           <p className="flex items-center gap-2">
             <Tag aria-hidden="true" className="size-3.5" />
             Código {equipment.code}

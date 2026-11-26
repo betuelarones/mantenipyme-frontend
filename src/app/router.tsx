@@ -11,6 +11,8 @@ import { IncidentsPage } from '../features/incidents/pages/IncidentsPage';
 import { ReportIncidentPage } from '../features/incidents/pages/ReportIncidentPage';
 import { MyIncidentsPage } from '../features/interventions/pages/MyIncidentsPage';
 import { TechnicianIncidentPage } from '../features/interventions/pages/TechnicianIncidentPage';
+import { UserManagementPage } from '../features/users/pages/UserManagementPage';
+import { IncidentDetailPage } from '../features/incidents/pages/IncidentDetailPage';
 import { useAuthStore } from '../store/auth.store';
 
 function HomeRedirect() {
@@ -42,18 +44,20 @@ export const router = createBrowserRouter([
         element: <AppShell />,
         children: [
           { index: true, element: <HomeRedirect /> },
+          { path: 'equipment', element: <EquipmentListPage /> },
+          { path: 'equipment/:id', element: <EquipmentDetailPage /> },
+          { path: 'incidents', element: <IncidentsPage /> },
+          { path: 'incidents/:id', element: <IncidentDetailPage /> },
           {
             element: <ProtectedRoute allowedRoles={['MANAGER']} />,
             children: [
               { path: 'dashboard', element: <DashboardPage /> },
-              { path: 'equipment', element: <EquipmentListPage /> },
-              { path: 'equipment/:id', element: <EquipmentDetailPage /> },
               {
                 path: 'maintenance-plans',
                 element: <MaintenancePlansPage />,
               },
-              { path: 'incidents', element: <IncidentsPage /> },
               { path: 'metrics', element: <MetricsPage /> },
+              { path: 'users', element: <UserManagementPage /> },
             ],
           },
           {
